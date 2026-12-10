@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg: #FFFFFF;
+  --color-surface: #F5F7FD;
+  --color-accent: #4166E0;
+  --color-accent-hover: #3354C6;
+  --color-text: #141A3C;
+  --color-text-secondary: #5C6382;
+  --color-border: #E3E7F2;
+
+  /* Garage bay semantic state colors */
+  --color-state-free: #16A34A;
+  --color-state-hold: #D97706;
+  --color-state-booked: #DC2626;
+  --color-state-service: #0EA5E9;
+  --color-state-closed: #9CA3AF;
+  --color-state-selected: #141A3C;
+}
+
+@theme {
+  --color-bg: #FFFFFF;
+  --color-surface: #F5F7FD;
+  --color-accent: #4166E0;
+  --color-text: #141A3C;
+  --color-muted: #5C6382;
+  --color-border: #E3E7F2;
+  --font-heading: "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    min-height: 100dvh;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [role="option"]:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.bay-closed-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #F3F4F6,
+    #F3F4F6 8px,
+    #E5E7EB 8px,
+    #E5E7EB 16px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
